@@ -1,15 +1,25 @@
 ﻿Console.WriteLine("=== Calculator ===");
 
 Console.Write("Enter first number: ");
-double firstNumber = Convert.ToDouble(Console.ReadLine());
+
+if (!double.TryParse(Console.ReadLine(), out double firstNumber))
+{
+    Console.WriteLine("Invalid first number.");
+    return;
+}
 
 Console.Write("Enter second number: ");
-double secondNumber = Convert.ToDouble(Console.ReadLine());
+
+if (!double.TryParse(Console.ReadLine(), out double secondNumber))
+{
+    Console.WriteLine("Invalid second number.");
+    return;
+}
 
 Console.Write("Enter operation (+, -, *, /): ");
 string? operation = Console.ReadLine();
 
-double result = 0;
+double result;
 
 switch (operation)
 {
@@ -26,6 +36,13 @@ switch (operation)
         break;
 
     case "/":
+
+        if (secondNumber == 0)
+        {
+            Console.WriteLine("Cannot divide by zero.");
+            return;
+        }
+
         result = firstNumber / secondNumber;
         break;
 
